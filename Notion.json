@@ -1,0 +1,182 @@
+{
+  "name": "Notion",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4157e56b-36e5-4add-8909-5bf929f661ad",
+      "name": "Telegram Trigger",
+      "webhookId": "09e832c3-0468-4f6f-af66-064ed0b5f5c7",
+      "credentials": {
+        "telegramApi": {
+          "id": "UHwQAMwN1GSvj0Vr",
+          "name": "Telegram account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "31c4fbf5-7475-809c-8427-c9dc55073974",
+          "mode": "list",
+          "cachedResultName": "data",
+          "cachedResultUrl": "https://www.notion.so/31c4fbf57475809c8427c9dc55073974"
+        },
+        "title": "={{ $json.message.chat.first_name }}{{ $json.message.chat.last_name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Date|date",
+              "date": "={{ $json.message.date }}",
+              "timezone": "Africa/Cairo"
+            },
+            {
+              "key": "Number|number",
+              "numberValue": "={{ $json.message.from.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6962922f-0d06-42be-9618-ae0d002f7010",
+      "name": "Create a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "01M343gljhIx32ZK",
+          "name": "Notion account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "dd5630a6-e682-4b8c-846b-727fe088814f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        288,
+        208
+      ],
+      "id": "5e799a12-5f37-4a7f-a559-90648e8a211a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "avlGes9Y9aVSJWrR",
+          "name": "Google Gemini(PaLM) Api account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "asdfafasdasf",
+        "text": "asffa",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        0
+      ],
+      "id": "34d335d5-1ee9-4ca9-850f-a7f272cb6ec3",
+      "name": "Send a text message",
+      "webhookId": "a36da1ee-919d-49f5-8a5f-c523b468aad4",
+      "credentials": {
+        "telegramApi": {
+          "id": "UHwQAMwN1GSvj0Vr",
+          "name": "Telegram account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a database page": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "58e668d2-ff29-4198-be31-563a7adfa7fe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9aa2603dda94482e4b81f20d27acd5b407e83ff0532377f7ddea8d1bbabeeeee"
+  },
+  "id": "UjhLwUL4FOo-bpTJyPqvA",
+  "tags": []
+}
